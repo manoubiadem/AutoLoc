@@ -5,8 +5,8 @@ import tn.esprit.autoloc.domain.Client;
 
 /** Writable client details; registration date and reservations remain server-owned. */
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record ClientRequest(String nom, String prenom, String email,
-                            String telephone, String numPermis) {
+public record ClientRequest(@jakarta.validation.constraints.Size(max = 255, message = "nom : 255 caracteres maximum") String nom, @jakarta.validation.constraints.Size(max = 255, message = "prenom : 255 caracteres maximum") String prenom, @jakarta.validation.constraints.Size(max = 255, message = "email : 255 caracteres maximum") String email,
+                            @jakarta.validation.constraints.Size(max = 255, message = "telephone : 255 caracteres maximum") String telephone, @jakarta.validation.constraints.Size(max = 255, message = "numPermis : 255 caracteres maximum") String numPermis) {
 
     public Client toEntity() {
         Client client = new Client();

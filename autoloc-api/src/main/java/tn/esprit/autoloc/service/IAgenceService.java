@@ -12,4 +12,7 @@ public interface IAgenceService
             Long idAgence,
             Agence donnees
     );
+Agence findByNom(String nom);
+java.util.List<Agence> findByAdresseContaining(String adresse);
+java.util.List<tn.esprit.autoloc.repository.dto.AgenceVehiculesDto> compterVehicules();
 }

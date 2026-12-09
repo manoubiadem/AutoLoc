@@ -190,4 +190,16 @@ public class VehiculeServiceImpl
             );
         }
     }
+@Override public java.util.List<Vehicule> rechercherTarif(java.math.BigDecimal tarif) { return vehiculeRepository.findByTarifJournalierGreaterThanEqualOrderByTarifJournalierDesc(tarif); }
+@Override public Vehicule rechercherImmatriculation(String immatriculation) { return vehiculeRepository.rechercherImmatriculation(immatriculation).orElseThrow(() -> new ResourceNotFoundException("Vehicule","immatriculation",immatriculation)); }
+@Override public java.util.List<Vehicule> rechercherEffectif(int effectif) { return vehiculeRepository.rechercherEffectif(effectif); }
+@Override public java.util.List<String> listerMarques() { return vehiculeRepository.listerMarques(); }
+@Override public java.util.List<Vehicule> auDessusMoyenne() { return vehiculeRepository.auDessusMoyenne(); }
+@Override public Vehicule ajouterParDefaut() { Vehicule v = new Vehicule();
+ v.setImmatriculation(java.time.LocalDate.now(java.time.ZoneId.systemDefault()).toString() + "-" + java.util.UUID.randomUUID().toString().substring(0,8));
+ v.setMarque("Toyota"); v.setModele("Yaris");
+ v.setCategorie(tn.esprit.autoloc.domain.CategorieVehicule.CITADINE);
+ v.setStatut(tn.esprit.autoloc.domain.StatutVehicule.DISPONIBLE);
+ v.setTarifJournalier(new java.math.BigDecimal("80.00"));
+ return create(v); }
 }

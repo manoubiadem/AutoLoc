@@ -7,6 +7,6 @@ import java.time.LocalDate;
 /** Seules des references existantes peuvent etre affectees ; aucun graphe JPA entrant. */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ReservationRequest(
-        LocalDate dateDebut, LocalDate dateFin, String statut,
+        LocalDate dateDebut, LocalDate dateFin, @jakarta.validation.constraints.Size(max = 255, message = "statut : 255 caracteres maximum") String statut,
         Long vehiculeId, Long clientId, Long contratId) {
 }

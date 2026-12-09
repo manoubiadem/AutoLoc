@@ -48,7 +48,7 @@ public class VehiculeController {
     @Operation(summary = "Ajouter un véhicule")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Vehicule create(@RequestBody VehiculeRequest request) {
+    public Vehicule create(@jakarta.validation.Valid @RequestBody VehiculeRequest request) {
         return vehiculeService.create(request.toEntity());
     }
 
@@ -56,7 +56,7 @@ public class VehiculeController {
     @PutMapping("/{id}")
     public Vehicule update(
             @PathVariable Long id,
-            @RequestBody VehiculeRequest request) {
+            @jakarta.validation.Valid @RequestBody VehiculeRequest request) {
 
         return vehiculeService.update(id, request.toEntity());
     }
@@ -95,5 +95,23 @@ public class VehiculeController {
                 idVehicule,
                 idEquipement
         );
+    }
+@GetMapping("/par-tarif") public java.util.List<Vehicule> rechercherTarif(@org.springframework.web.bind.annotation.RequestParam java.math.BigDecimal tarif) { return vehiculeService.rechercherTarif(tarif); }
+@GetMapping("/par-immatriculation") public Vehicule rechercherImmatriculation(@org.springframework.web.bind.annotation.RequestParam String immatriculation) { return vehiculeService.rechercherImmatriculation(immatriculation); }
+@GetMapping("/par-effectif") public java.util.List<Vehicule> rechercherEffectif(@org.springframework.web.bind.annotation.RequestParam int effectif) { return vehiculeService.rechercherEffectif(effectif); }
+@GetMapping("/marques") public java.util.List<String> listerMarques() { return vehiculeService.listerMarques(); }
+@GetMapping("/au-dessus-moyenne") public java.util.List<Vehicule> auDessusMoyenne() { return vehiculeService.auDessusMoyenne(); }
+@PostMapping("/par-defaut") public Vehicule ajouterParDefaut() { return vehiculeService.ajouterParDefaut(); }
+
+    @PostMapping("/getByTarifJournalier")
+    public List<Vehicule> getByTarifJournalier(
+            @org.springframework.web.bind.annotation.RequestParam("tarifJournalier") java.math.BigDecimal tarifJournalier) {
+        return rechercherTarif(tarifJournalier);
+    }
+
+    @PostMapping("/getByImmatriculation")
+    public Vehicule getByImmatriculation(
+            @org.springframework.web.bind.annotation.RequestParam("immatriculation") String immatriculation) {
+        return rechercherImmatriculation(immatriculation);
     }
 }

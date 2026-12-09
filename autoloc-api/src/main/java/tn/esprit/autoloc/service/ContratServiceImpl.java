@@ -34,4 +34,5 @@ public class ContratServiceImpl
         target.setMontantTotal(source.getMontantTotal());
         target.setValide(source.isValide());
     }
+@Override public java.util.List<Contrat> anneeEnCours() { return ((IContratRepository) repository).anneeEnCours(); }
 }

@@ -34,13 +34,13 @@ public class ContratController {
     @Operation(summary = "Ajouter un contrat")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Contrat create(@RequestBody ContratRequest request) {
+    public Contrat create(@jakarta.validation.Valid @RequestBody ContratRequest request) {
         return contratService.create(request.toEntity());
     }
 
     @Operation(summary = "Modifier un contrat")
     @PutMapping("/{id}")
-    public Contrat update(@PathVariable Long id, @RequestBody ContratRequest request) {
+    public Contrat update(@PathVariable Long id, @jakarta.validation.Valid @RequestBody ContratRequest request) {
         return contratService.update(id, request.toEntity());
     }
 
@@ -50,4 +50,5 @@ public class ContratController {
     public void delete(@PathVariable Long id) {
         contratService.deleteById(id);
     }
+@GetMapping("/annee-en-cours") public List<Contrat> anneeEnCours() { return contratService.anneeEnCours(); }
 }

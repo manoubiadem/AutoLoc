@@ -7,5 +7,5 @@ import java.time.LocalDate;
 /** Le vehicule est une reference existante verifiee, jamais un objet a persister en cascade. */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record MaintenanceRequest(
-        LocalDate dateDebut, LocalDate dateFin, String description, Long vehiculeId) {
+        LocalDate dateDebut, LocalDate dateFin, @jakarta.validation.constraints.Size(max = 255, message = "description : 255 caracteres maximum") String description, Long vehiculeId) {
 }

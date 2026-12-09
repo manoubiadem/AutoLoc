@@ -96,8 +96,10 @@ class RelationRequestMapperTest {
     void maintenanceRefuseUnVehiculeInexistant() {
         when(vehiculeService.findById(99L)).thenThrow(new ResourceNotFoundException("Vehicule", "99"));
 
+        MaintenanceRequest request = new MaintenanceRequest(debut, fin, "Revision", 99L);
+
         assertThrows(ResourceNotFoundException.class,
-                () -> mapper.toEntity(new MaintenanceRequest(debut, fin, "Revision", 99L)));
+                () -> mapper.toEntity(request));
         verifyNoInteractions(clientService, contratService);
     }
 

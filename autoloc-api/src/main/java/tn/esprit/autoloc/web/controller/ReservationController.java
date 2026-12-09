@@ -36,13 +36,13 @@ public class ReservationController {
     @Operation(summary = "Ajouter une réservation")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Reservation create(@RequestBody ReservationRequest request) {
+    public Reservation create(@jakarta.validation.Valid @RequestBody ReservationRequest request) {
         return reservationService.create(requestMapper.toEntity(request));
     }
 
     @Operation(summary = "Modifier une réservation")
     @PutMapping("/{id}")
-    public Reservation update(@PathVariable Long id, @RequestBody ReservationRequest request) {
+    public Reservation update(@PathVariable Long id, @jakarta.validation.Valid @RequestBody ReservationRequest request) {
         return reservationService.update(id, requestMapper.toEntity(request));
     }
 

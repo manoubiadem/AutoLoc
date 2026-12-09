@@ -29,6 +29,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AgenceController {
 
+    private final tn.esprit.autoloc.web.mapper.AgenceMapper agenceMapper;
     private final IAgenceService agenceService;
     private final ISimulationAgenceService simulationAgenceService;
 
@@ -38,8 +39,8 @@ public class AgenceController {
             description = "Liste des agences"
     )
     @GetMapping
-    public List<Agence> findAll() {
-        return agenceService.findAll();
+    public List<tn.esprit.autoloc.web.dto.AgenceResponse> findAll() {
+        return agenceMapper.toDto(agenceService.findAll());
     }
 
     @Operation(summary = "Consulter une agence")
@@ -52,11 +53,11 @@ public class AgenceController {
             description = "Agence introuvable"
     )
     @GetMapping("/{id}")
-    public Agence findById(
+    public tn.esprit.autoloc.web.dto.AgenceResponse findById(
             @Parameter(description = "Identifiant")
             @PathVariable Long id) {
 
-        return agenceService.findById(id);
+        return agenceMapper.toDto(agenceService.findById(id));
     }
 
     @Operation(summary = "Ajouter une agence")
@@ -70,10 +71,10 @@ public class AgenceController {
     )
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Agence create(
-            @RequestBody AgenceRequest request) {
+    public tn.esprit.autoloc.web.dto.AgenceResponse create(
+            @jakarta.validation.Valid @RequestBody AgenceRequest request) {
 
-        return agenceService.create(request.toEntity());
+        return agenceMapper.toDto(agenceService.create(agenceMapper.toEntity(request)));
     }
 
     @Operation(summary = "Modifier une agence")
@@ -86,12 +87,12 @@ public class AgenceController {
             description = "Agence introuvable"
     )
     @PutMapping("/{id}")
-    public Agence update(
+    public tn.esprit.autoloc.web.dto.AgenceResponse update(
             @Parameter(description = "Identifiant")
             @PathVariable Long id,
-            @RequestBody AgenceRequest request) {
+            @jakarta.validation.Valid @RequestBody AgenceRequest request) {
 
-        return agenceService.update(id, request.toEntity());
+        return agenceMapper.toDto(agenceService.update(id, agenceMapper.toEntity(request)));
     }
 
     @Operation(summary = "Supprimer une agence")
@@ -133,13 +134,29 @@ public class AgenceController {
 
     @Operation(summary = "Modifier une agence avec ses employes")
     @PutMapping("/{id}/avec-employes")
-    public Agence modifierAgenceAvecEmployes(
+    public tn.esprit.autoloc.web.dto.AgenceResponse modifierAgenceAvecEmployes(
             @PathVariable Long id,
-            @RequestBody AgenceAvecEmployesRequest request) {
+            @jakarta.validation.Valid @RequestBody AgenceAvecEmployesRequest request) {
 
-        return agenceService.modifierAgenceAvecEmployes(
+        return agenceMapper.toDto(agenceService.modifierAgenceAvecEmployes(
                 id,
                 request.toEntity()
-        );
+        ));
+    }
+
+ @GetMapping("/par-nom") public tn.esprit.autoloc.web.dto.AgenceResponse parNom(@RequestParam String nom) { return agenceMapper.toDto(agenceService.findByNom(nom)); }
+ @GetMapping("/par-adresse") public List<tn.esprit.autoloc.web.dto.AgenceResponse> parAdresse(@RequestParam String adresse) { return agenceMapper.toDto(agenceService.findByAdresseContaining(adresse)); }
+ @GetMapping("/nombre-vehicules") public List<tn.esprit.autoloc.repository.dto.AgenceVehiculesDto> compterVehicules() { return agenceService.compterVehicules(); }
+
+
+    @PostMapping("/findByNom")
+    public tn.esprit.autoloc.web.dto.AgenceResponse findByNom(@RequestParam("nom") String nom) {
+        return parNom(nom);
+    }
+
+    @PostMapping("/findByAdresseContaining")
+    public List<tn.esprit.autoloc.web.dto.AgenceResponse> findByAdresseContaining(
+            @RequestParam("adresse") String adresse) {
+        return parAdresse(adresse);
     }
 }

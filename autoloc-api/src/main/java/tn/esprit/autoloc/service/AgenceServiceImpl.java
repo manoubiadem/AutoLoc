@@ -162,10 +162,7 @@ public class AgenceServiceImpl
 
         // Calculer l'effectif de l'agence
 
-        // Atelier 10 : anomalie volontaire S1854
-        int nombreEmployes = 0;
-
-        nombreEmployes =
+        int nombreEmployes =
                 agence.getEmployes() == null
                         ? 0
                         : agence.getEmployes().size();
@@ -175,4 +172,10 @@ public class AgenceServiceImpl
         // Enregistrer le nouvel effectif
         return agenceRepository.save(agence);
     }
+@Override public Agence findByNom(String nom) { var agences = agenceRepository.findByNom(nom);
+ if (agences.isEmpty()) throw new tn.esprit.autoloc.exception.ResourceNotFoundException("Agence","nom",nom);
+ if (agences.size() > 1) throw new tn.esprit.autoloc.exception.MultipleChoicesException("Plusieurs agences portent le nom " + nom);
+ return agences.get(0); }
+@Override public java.util.List<Agence> findByAdresseContaining(String adresse) { return agenceRepository.findByAdresseContaining(adresse); }
+@Override public java.util.List<tn.esprit.autoloc.repository.dto.AgenceVehiculesDto> compterVehicules() { return agenceRepository.compterVehicules(); }
 }

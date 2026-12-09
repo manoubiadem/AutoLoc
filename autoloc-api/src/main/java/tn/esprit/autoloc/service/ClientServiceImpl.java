@@ -5,6 +5,7 @@ import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.repository.IClientRepository;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 
 @Service
 public class ClientServiceImpl
@@ -17,7 +18,7 @@ public class ClientServiceImpl
 
     @Override
     public Client create(Client client) {
-        client.setDateInscription(LocalDate.now());
+        client.setDateInscription(LocalDate.now(ZoneId.systemDefault()));
         return super.create(client);
     }
 

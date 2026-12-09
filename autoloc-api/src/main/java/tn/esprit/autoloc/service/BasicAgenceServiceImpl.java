@@ -126,4 +126,7 @@ public class BasicAgenceServiceImpl implements IAgenceService {
                 donnees
         );
     }
+@Override public Agence findByNom(String nom) { return agenceServiceImpl.findByNom(nom); }
+@Override public java.util.List<Agence> findByAdresseContaining(String adresse) { return agenceServiceImpl.findByAdresseContaining(adresse); }
+@Override public java.util.List<tn.esprit.autoloc.repository.dto.AgenceVehiculesDto> compterVehicules() { return agenceServiceImpl.compterVehicules(); }
 }

@@ -45,4 +45,19 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
+
+    @ExceptionHandler(org.springframework.web.bind.MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleValidation(org.springframework.web.bind.MethodArgumentNotValidException ex, HttpServletRequest request) {
+        String message = ex.getBindingResult().getFieldErrors().stream()
+            .map(e -> e.getField() + " : " + e.getDefaultMessage()).sorted()
+            .collect(java.util.stream.Collectors.joining("; "));
+        return ResponseEntity.badRequest().body(new ErrorResponse(LocalDateTime.now(ZoneId.systemDefault()), 400, "Bad Request", message, request.getRequestURI()));
+    }
+
+
+ @ExceptionHandler(tn.esprit.autoloc.exception.MultipleChoicesException.class)
+ public ResponseEntity<ErrorResponse> handleMultiple(tn.esprit.autoloc.exception.MultipleChoicesException ex, HttpServletRequest request) {
+ return ResponseEntity.status(300).body(new ErrorResponse(LocalDateTime.now(ZoneId.systemDefault()),300,"Multiple Choices",ex.getMessage(),request.getRequestURI()));
+ }
+
 }

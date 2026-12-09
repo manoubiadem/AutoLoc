@@ -36,13 +36,13 @@ public class MaintenanceController {
     @Operation(summary = "Ajouter une maintenance")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Maintenance create(@RequestBody MaintenanceRequest request) {
+    public Maintenance create(@jakarta.validation.Valid @RequestBody MaintenanceRequest request) {
         return maintenanceService.create(requestMapper.toEntity(request));
     }
 
     @Operation(summary = "Modifier une maintenance")
     @PutMapping("/{id}")
-    public Maintenance update(@PathVariable Long id, @RequestBody MaintenanceRequest request) {
+    public Maintenance update(@PathVariable Long id, @jakarta.validation.Valid @RequestBody MaintenanceRequest request) {
         return maintenanceService.update(id, requestMapper.toEntity(request));
     }
 

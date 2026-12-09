@@ -34,13 +34,13 @@ public class EmployeController {
     @Operation(summary = "Ajouter un employé")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Employe create(@RequestBody EmployeRequest request) {
+    public Employe create(@jakarta.validation.Valid @RequestBody EmployeRequest request) {
         return employeService.create(request.toEntity());
     }
 
     @Operation(summary = "Modifier un employé")
     @PutMapping("/{id}")
-    public Employe update(@PathVariable Long id, @RequestBody EmployeRequest request) {
+    public Employe update(@PathVariable Long id, @jakarta.validation.Valid @RequestBody EmployeRequest request) {
         return employeService.update(id, request.toEntity());
     }
 

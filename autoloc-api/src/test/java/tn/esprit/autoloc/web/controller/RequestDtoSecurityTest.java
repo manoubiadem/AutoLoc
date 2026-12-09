@@ -52,7 +52,7 @@ class RequestDtoSecurityTest {
     @ValueSource(booleans = {false, true})
     void agenceAccepteLesCoordonneesSansIdentifiantEffectifOuRelations(boolean update) throws Exception {
         IAgenceService service = mock(IAgenceService.class);
-        Agence entity = submit(new AgenceController(service, mock(ISimulationAgenceService.class)),
+        Agence entity = submit(new AgenceController(org.mapstruct.factory.Mappers.getMapper(tn.esprit.autoloc.web.mapper.AgenceMapper.class), service, mock(ISimulationAgenceService.class)),
                 service, Agence.class, "/agences", """
                 {"idAgence":999,"nom":"Centre","ville":"Tunis","adresse":"Rue 1","telephone":"1234",
                  "effectif":1000,"vehicules":[{"idVehicule":999}],"employes":[{"idEmploye":999}]}
@@ -71,7 +71,7 @@ class RequestDtoSecurityTest {
     @Test
     void agenceAvecEmployesCreeUniquementDeNouveauxEmployesSansAgenceInjectee() throws Exception {
         IAgenceService service = mock(IAgenceService.class);
-        mvc(new AgenceController(service, mock(ISimulationAgenceService.class)))
+        mvc(new AgenceController(org.mapstruct.factory.Mappers.getMapper(tn.esprit.autoloc.web.mapper.AgenceMapper.class), service, mock(ISimulationAgenceService.class)))
                 .perform(put("/agences/7/avec-employes").contentType(MediaType.APPLICATION_JSON).content("""
                         {"idAgence":999,"nom":"Centre","ville":"Tunis","adresse":"Rue 1","telephone":"1234",
                          "effectif":1000,"vehicules":[{"idVehicule":999}],

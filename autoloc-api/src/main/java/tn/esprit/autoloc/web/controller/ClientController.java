@@ -34,13 +34,13 @@ public class ClientController {
     @Operation(summary = "Ajouter un client")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Client create(@RequestBody ClientRequest request) {
+    public Client create(@jakarta.validation.Valid @RequestBody ClientRequest request) {
         return clientService.create(request.toEntity());
     }
 
     @Operation(summary = "Modifier un client")
     @PutMapping("/{id}")
-    public Client update(@PathVariable Long id, @RequestBody ClientRequest request) {
+    public Client update(@PathVariable Long id, @jakarta.validation.Valid @RequestBody ClientRequest request) {
         return clientService.update(id, request.toEntity());
     }
 

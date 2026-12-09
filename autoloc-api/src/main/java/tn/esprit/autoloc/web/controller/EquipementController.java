@@ -34,13 +34,13 @@ public class EquipementController {
     @Operation(summary = "Ajouter un équipement")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Equipement create(@RequestBody EquipementRequest request) {
+    public Equipement create(@jakarta.validation.Valid @RequestBody EquipementRequest request) {
         return equipementService.create(request.toEntity());
     }
 
     @Operation(summary = "Modifier un équipement")
     @PutMapping("/{id}")
-    public Equipement update(@PathVariable Long id, @RequestBody EquipementRequest request) {
+    public Equipement update(@PathVariable Long id, @jakarta.validation.Valid @RequestBody EquipementRequest request) {
         return equipementService.update(id, request.toEntity());
     }
 
